@@ -24,12 +24,53 @@ layout: default
       object-fit: cover;
     }
 
+    /* The text column is a size container so the link row below can pick its
+       layout from the column's width */
     .text-column {
       flex: 1;
+      container-type: inline-size;
     }
 
     .text-column > :last-child {
       margin-bottom: 0;
+    }
+
+    /* Icon + label links (email, CV, ...) under the intro text. Sized for four links:
+       they sit 4 in a row, 2 x 2, or one per line depending on the column width,
+       so they never break unevenly (3 + 1). */
+    .profile-links {
+      list-style: none;
+      margin-left: 0;
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 8px 16px;
+    }
+
+    @container (min-width: 26em) {
+      .profile-links {
+        grid-template-columns: repeat(4, max-content);
+      }
+    }
+
+    @container (max-width: 15em) {
+      .profile-links {
+        grid-template-columns: max-content;
+      }
+    }
+
+    .profile-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-links .icon {
+      flex: none;
+      color: #666;
+    }
+
+    .profile-links a:hover .icon {
+      color: inherit;
     }
 
     /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
@@ -144,6 +185,13 @@ layout: default
     </div>
     <div class="column text-column">
         {{ content }}
+        {%- if page.links -%}
+        <ul class="profile-links" role="list">
+          {%- for link in page.links -%}
+          <li><a href="{{ link.url }}">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
+          {%- endfor -%}
+        </ul>
+        {%- endif -%}
     </div>
   </div>
 

@@ -7,6 +7,20 @@ title: Adela Deng
 heading: Hi, I’m Adela Deng!
 seo:
   type: Person
+# Shown as a row of icon links under the intro. icon is one of: email, cv, linkedin, github
+links:
+  - label: Email
+    url: mailto:adeladengyijia@gmail.com
+    icon: email
+  - label: CV (Oct 2026)
+    url: /assets/CV.pdf
+    icon: cv
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/adeladeng/
+    icon: linkedin
+  - label: GitHub
+    url: https://github.com/adeladeng
+    icon: github
 news:
   - date: Jan 2027
     location: Mexico City, Mexico
@@ -49,7 +63,7 @@ news:
     text: "I attended [OPLSS 24](https://www.cs.uoregon.edu/research/summerschool/summer24/). ✨ This is where I decided to switch to a research career in programming languages. ✨"
   - date: Dec 2023
     location: San Francisco, CA, US
-    text: "I attended [ESEC/FSE 2023](https://2023.esec-fse.org/)."
+    text: "I attended [ESEC/FSE 23](https://2023.esec-fse.org/)."
   - date: Mar 2022
     location: Stanford, CA, US
     text: "I took classes at Stanford University as a non-degree graduate student through the [SCPD (now named CGOE)](https://cgoe.stanford.edu/) program."
@@ -69,5 +83,3 @@ I’m a first-year PhD student at the University of Wisconsin-Madison, a member 
 I am currently working with [Prof. Charles Yuan](https://pages.cs.wisc.edu/~charlesyuan/) to understand quantum programs.
 
 Previously, I graduated from the University of Chicago in 2021, and I worked at Google from 2021 to 2025.
-
-[Email](mailto:adeladengyijia@gmail.com) \| [CV (Oct 2026)](/assets/CV.pdf) \| [LinkedIn](https://www.linkedin.com/in/adeladeng/)
