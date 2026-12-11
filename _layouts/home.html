@@ -54,6 +54,81 @@ layout: default
       margin-bottom: 4px;
       line-height: 1.2;
     }
+
+    /* News is a three-column grid: date | location | text. Each item borrows the
+       list's columns (subgrid), so the columns line up across all items. */
+    .news-list {
+      list-style: none;
+      margin-left: 0;
+      display: grid;
+      grid-template-columns: max-content max-content 1fr;
+      column-gap: 20px;
+      row-gap: 6px;
+      margin-bottom: 0;
+    }
+
+    .news-list li {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: baseline;
+    }
+
+    .news-date {
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .news-location {
+      color: #666;
+    }
+
+    /* Entries past the first few are hidden until the arrow under the list is clicked.
+       The collapsed state is switched on by the script below, so without JavaScript
+       every entry simply shows. */
+    .news-list.is-collapsed .news-extra {
+      display: none;
+    }
+
+    .news-toggle {
+      display: block;
+      margin: 6px auto 0;
+      padding: 4px 28px;
+      border: 0;
+      background: none;
+      color: #666;
+      cursor: pointer;
+      line-height: 0;
+    }
+
+    .news-toggle[hidden] {
+      display: none;
+    }
+
+    .news-toggle:hover {
+      color: #111;
+    }
+
+    .news-toggle svg {
+      transition: transform 0.2s;
+    }
+
+    .news-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    /* On narrow screens, date and location share a line and the text goes underneath */
+    @media screen and (max-width: 600px) {
+      .news-list {
+        grid-template-columns: max-content 1fr;
+        column-gap: 12px;
+        row-gap: 12px;
+      }
+
+      .news-text {
+        grid-column: 1 / -1;
+      }
+    }
 </style>
 
 <div class="home">
@@ -73,12 +148,38 @@ layout: default
   </div>
 
   {%- if page.news -%}
-    <h2 class="post-list-heading news-heading">News</h2>
-    <ul class="news-list">
+    <h2 class="post-list-heading news-heading">Timeline</h2>
+    {%- comment -%} Only the first few entries show at first; page.news_limit overrides how many {%- endcomment -%}
+    {%- assign news_limit = page.news_limit | default: 3 -%}
+    <ul class="news-list" id="news-list" role="list">
       {%- for item in page.news -%}
-      <li><strong>{{ item.date }}</strong>: {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      <li{% if forloop.index > news_limit %} class="news-extra"{% endif %}>
+        <span class="news-date">{{ item.date }}</span>
+        <span class="news-location">{{ item.location }}</span>
+        <span class="news-text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+      </li>
       {%- endfor -%}
     </ul>
+    {%- if page.news.size > news_limit -%}
+    <button type="button" class="news-toggle" id="news-toggle" aria-controls="news-list" aria-expanded="false" aria-label="Show more" title="Show more" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <script>
+      (function () {
+        var list = document.getElementById('news-list');
+        var toggle = document.getElementById('news-toggle');
+        list.classList.add('is-collapsed');
+        toggle.hidden = false;
+        toggle.addEventListener('click', function () {
+          var collapsed = list.classList.toggle('is-collapsed');
+          var label = collapsed ? 'Show more' : 'Show less';
+          toggle.setAttribute('aria-expanded', String(!collapsed));
+          toggle.setAttribute('aria-label', label);
+          toggle.title = label;
+        });
+      })();
+    </script>
+    {%- endif -%}
   {%- endif -%}
 
   {%- if site.posts.size > 0 -%}
