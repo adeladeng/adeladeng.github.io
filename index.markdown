@@ -41,15 +41,27 @@ news:
   - date: May 2025
     location: Atherton, CA, US
     text: "I attended [SSFT 25](https://ssft-sri.github.io/old/2025/)."
+  - date: Nov 2024
+    location: Chicago, IL, US
+    text: "I attended [MWPLS 24](https://pl.cs.uchicago.edu/PLSummit/2024/)."
   - date: Jun 2024
     location: Boston, MA, US
     text: "I attended [OPLSS 24](https://www.cs.uoregon.edu/research/summerschool/summer24/). ✨ This is where I decided to switch to a research career in programming languages. ✨"
+  - date: Dec 2023
+    location: San Francisco, CA, US
+    text: "I attended [ESEC/FSE 2023](https://2023.esec-fse.org/)."
+  - date: Mar 2022
+    location: Stanford, CA, US
+    text: "I took classes at Stanford University as a non-degree graduate student through the [SCPD (now named CGOE)](https://cgoe.stanford.edu/) program."
+  - date: Aug 2021
+    location: Sunnyvale, CA, US
+    text: "I started as a software engineer at Google Cloud."
   - date: Jun 2021
     location: Chicago, IL, US
     text: "I graduated from the University of Chicago with a BS in mathematics with honors, a BS in computer science, and a minor in art history. I received two [Harper Awards](http://collegecatalog.uchicago.edu/thecollege/honorsawards/) for art history courses."
   - date: Sep 2017
     location: Chicago, IL, US
-    text: "I started my undergraduate at University of Chicago, intending to study art history."
+    text: "I started at the University of Chicago, intending to study art history."
 ---
 
 I’m a first-year PhD student at the University of Wisconsin-Madison, a member of [MadPL](https://madpl.cs.wisc.edu/).
